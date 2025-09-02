@@ -13,3 +13,8 @@ keystore.properties
 fastlane/fastlane.json
 fastlane/report.xml
 .kotlin/
+
+# Signing configuration
+keystore.properties
+*.jks
+*.keystore
