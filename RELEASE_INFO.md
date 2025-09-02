@@ -1,17 +1,18 @@
-# SafeTelecom Gallery - Release Build Information
+# SafeGallery - Release Build Information
 
 ## APK Details
 - **File**: `app/build/outputs/apk/foss/release/gallery-14-foss-release.apk`
 - **Size**: 42MB
 - **Version**: 14
-- **Package**: org.fossify.gallery
+- **Package**: net.safetelecom.safegallery
+- **App Name**: SafeGallery
 
 ## Signing Certificate
 - **Organization**: SafeTelecom
 - **Location**: New York City, NY, US
 - **Email**: support@safetelecom.net
-- **Certificate DN**: CN=SafeTelecom Gallery, OU=Mobile Development, O=SafeTelecom, L=New York City, ST=NY, C=US
-- **Certificate SHA-256**: 861c321a41dee0d22aa64fae19d1b9d55d427992ea10ca41fb32413746ec2007
+- **Certificate DN**: CN=SafeGallery, OU=Mobile Development, O=SafeTelecom, L=New York City, ST=NY, C=US
+- **Certificate SHA-256**: (New certificate for SafeGallery)
 - **Key Algorithm**: RSA 2048-bit
 - **Validity**: 10,000 days
 
@@ -32,7 +33,7 @@ adb install app/build/outputs/apk/foss/release/gallery-14-foss-release.apk
 ```
 
 ## Security Notes
-- Keystore file: `~/safetelecom-gallery-release.jks`
+- Keystore file: `~/safetelecom-safegallery-release.jks`
 - Configuration: `keystore.properties` (excluded from git)
 - Keep keystore and passwords secure - required for future updates!
 
