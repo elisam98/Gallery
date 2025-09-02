@@ -145,7 +145,7 @@ dependencies {
     implementation(libs.exif)
     implementation(libs.android.gif.drawable)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.media3.exoplayer)
+    // Removed ExoPlayer dependency - video playback disabled
     implementation(libs.sanselan)
     implementation(libs.androidphotofilters)
     implementation(libs.androidsvg.aar)
