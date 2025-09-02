@@ -20,8 +20,6 @@
             android:paddingBottom="@dimen/activity_margin"
             android:text="@string/images" />
 
-        <!-- Videos checkbox removed - video playback disabled -->
-
         <org.fossify.commons.views.MyAppCompatCheckbox
             android:id="@+id/filter_media_gifs"
             android:layout_width="match_parent"

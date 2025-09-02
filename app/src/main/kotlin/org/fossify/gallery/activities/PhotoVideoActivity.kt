@@ -18,7 +18,6 @@ import org.fossify.gallery.R
 import org.fossify.gallery.databinding.FragmentHolderBinding
 import org.fossify.gallery.extensions.*
 import org.fossify.gallery.fragments.PhotoFragment
-// import org.fossify.gallery.fragments.VideoFragment  // Video disabled
 import org.fossify.gallery.fragments.ViewPagerFragment
 import org.fossify.gallery.helpers.*
 import org.fossify.gallery.models.Medium
@@ -144,11 +143,6 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
 
         var filename = getFilenameFromUri(mUri!!)
         mIsFromGallery = intent.getBooleanExtra(IS_FROM_GALLERY, false)
-        // Video playback disabled - skip video player launch
-        // if (mIsFromGallery && filename.isVideoFast() && config.openVideosOnSeparateScreen) {
-        //     launchVideoPlayer()
-        //     return
-        // }
 
         if (intent.extras?.containsKey(REAL_FILE_PATH) == true) {
             val realPath = intent.extras!!.getString(REAL_FILE_PATH)
@@ -208,7 +202,7 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
         val file = File(mUri.toString())
         val intentType = intent.type ?: ""
         val type = when {
-            filename.isVideoFast() || intentType.startsWith("video/") -> TYPE_IMAGES  // Videos treated as images
+            filename.isVideoFast() || intentType.startsWith("video/") -> TYPE_IMAGES
             filename.isGif() || intentType.equals("image/gif", true) -> TYPE_GIFS
             filename.isRawFast() -> TYPE_RAWS
             filename.isSvg() -> TYPE_SVGS
@@ -222,7 +216,7 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
         bundle.putSerializable(MEDIUM, mMedium)
 
         if (savedInstanceState == null) {
-            mFragment = PhotoFragment()  // Always use PhotoFragment, video disabled
+            mFragment = PhotoFragment()
             mFragment!!.listener = this
             mFragment!!.arguments = bundle
             supportFragmentManager.beginTransaction().replace(R.id.fragment_placeholder, mFragment!!).commit()
@@ -255,7 +249,6 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
 
         hideKeyboard()
         val mimeType = getUriMimeType(mUri.toString(), newUri)
-        // Video player disabled - show message instead
         toast(org.fossify.commons.R.string.unknown_error_occurred)
 
         finish()
@@ -313,7 +306,7 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
     private fun isFileTypeVisible(path: String): Boolean {
         val filter = config.filterMedia
         return !(path.isImageFast() && filter and TYPE_IMAGES == 0 ||
-            false ||  // Videos are always excluded
+            false ||
             path.isGif() && filter and TYPE_GIFS == 0 ||
             path.isRawFast() && filter and TYPE_RAWS == 0 ||
             path.isSvg() && filter and TYPE_SVGS == 0 ||

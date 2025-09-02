@@ -49,7 +49,6 @@ import org.fossify.gallery.dialogs.SaveAsDialog
 import org.fossify.gallery.dialogs.SlideshowDialog
 import org.fossify.gallery.extensions.*
 import org.fossify.gallery.fragments.PhotoFragment
-// import org.fossify.gallery.fragments.VideoFragment  // Video disabled
 import org.fossify.gallery.fragments.ViewPagerFragment
 import org.fossify.gallery.helpers.*
 import org.fossify.gallery.models.Medium
@@ -620,8 +619,6 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                     }
                 }, mSlideshowInterval * 1000L)
             } else {
-                // Video playback disabled - skip video play
-                // (getCurrentFragment() as? VideoFragment)!!.playVideo()
             }
         }
     }
@@ -1231,7 +1228,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
             return
         }
 
-        val isPlaying = false  // Video playback disabled
+        val isPlaying = false
         if (!ignorePlayingVideos && isPlaying && !isExternalIntent()) {
             return
         }
