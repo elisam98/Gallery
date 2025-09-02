@@ -60,10 +60,11 @@ class SettingsActivity : SimpleActivity() {
         setupManageHiddenFolders()
         setupSearchAllFiles()
         setupShowHiddenItems()
-        setupAutoplayVideos()
-        setupRememberLastVideo()
-        setupLoopVideos()
-        setupOpenVideosOnSeparateScreen()
+        // Video settings disabled - video playback removed
+        // setupAutoplayVideos()
+        // setupRememberLastVideo()
+        // setupLoopVideos()
+        // setupOpenVideosOnSeparateScreen()
         setupMaxBrightness()
         setupCropThumbnails()
         setupAnimateGifs()
@@ -78,7 +79,7 @@ class SettingsActivity : SimpleActivity() {
         setupDeleteEmptyFolders()
         setupKeepScreenOn()
         setupAllowPhotoGestures()
-        setupAllowVideoGestures()
+        // setupAllowVideoGestures()  // Video gestures disabled
         setupAllowDownGesture()
         setupAllowRotatingWithGestures()
         setupShowNotch()
@@ -264,37 +265,38 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun setupAutoplayVideos() {
+    // Video settings disabled - video playback removed
+    /*private fun setupAutoplayVideos() {
         binding.settingsAutoplayVideos.isChecked = config.autoplayVideos
         binding.settingsAutoplayVideosHolder.setOnClickListener {
             binding.settingsAutoplayVideos.toggle()
             config.autoplayVideos = binding.settingsAutoplayVideos.isChecked
         }
-    }
+    }*/
 
-    private fun setupRememberLastVideo() {
+    /*private fun setupRememberLastVideo() {
         binding.settingsRememberLastVideoPosition.isChecked = config.rememberLastVideoPosition
         binding.settingsRememberLastVideoPositionHolder.setOnClickListener {
             binding.settingsRememberLastVideoPosition.toggle()
             config.rememberLastVideoPosition = binding.settingsRememberLastVideoPosition.isChecked
         }
-    }
+    }*/
 
-    private fun setupLoopVideos() {
+    /*private fun setupLoopVideos() {
         binding.settingsLoopVideos.isChecked = config.loopVideos
         binding.settingsLoopVideosHolder.setOnClickListener {
             binding.settingsLoopVideos.toggle()
             config.loopVideos = binding.settingsLoopVideos.isChecked
         }
-    }
+    }*/
 
-    private fun setupOpenVideosOnSeparateScreen() {
+    /*private fun setupOpenVideosOnSeparateScreen() {
         binding.settingsOpenVideosOnSeparateScreen.isChecked = config.openVideosOnSeparateScreen
         binding.settingsOpenVideosOnSeparateScreenHolder.setOnClickListener {
             binding.settingsOpenVideosOnSeparateScreen.toggle()
             config.openVideosOnSeparateScreen = binding.settingsOpenVideosOnSeparateScreen.isChecked
         }
-    }
+    }*/
 
     private fun setupMaxBrightness() {
         binding.settingsMaxBrightness.isChecked = config.maxBrightness
@@ -463,13 +465,13 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun setupAllowVideoGestures() {
+    /*private fun setupAllowVideoGestures() {
         binding.settingsAllowVideoGestures.isChecked = config.allowVideoGestures
         binding.settingsAllowVideoGesturesHolder.setOnClickListener {
             binding.settingsAllowVideoGestures.toggle()
             config.allowVideoGestures = binding.settingsAllowVideoGestures.isChecked
         }
-    }
+    }*/
 
     private fun setupAllowDownGesture() {
         binding.settingsAllowDownGesture.isChecked = config.allowDownGesture

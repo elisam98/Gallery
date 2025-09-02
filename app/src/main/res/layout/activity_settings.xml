@@ -228,13 +228,15 @@
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/videos" />
+                android:text="@string/videos"
+                android:visibility="gone" />
 
             <RelativeLayout
                 android:id="@+id/settings_autoplay_videos_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_autoplay_videos"
@@ -249,7 +251,8 @@
                 android:id="@+id/settings_remember_last_video_position_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_remember_last_video_position"
@@ -264,7 +267,8 @@
                 android:id="@+id/settings_loop_videos_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_loop_videos"
@@ -279,7 +283,8 @@
                 android:id="@+id/settings_open_videos_on_separate_screen_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_open_videos_on_separate_screen"
@@ -294,7 +299,8 @@
                 android:id="@+id/settings_allow_video_gestures_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <org.fossify.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_allow_video_gestures"
@@ -307,7 +313,8 @@
 
             <include
                 android:id="@+id/settings_videos_divider"
-                layout="@layout/divider" />
+                layout="@layout/divider"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/settings_thumbnails_label"
