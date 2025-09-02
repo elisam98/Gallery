@@ -69,9 +69,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data android:mimeType="image/*" />
-                <data android:mimeType="video/*" />
                 <data android:mimeType="vnd.android.cursor.dir/image" />
-                <data android:mimeType="vnd.android.cursor.dir/video" />
             </intent-filter>
 
             <intent-filter>
@@ -81,9 +79,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data android:mimeType="image/*" />
-                <data android:mimeType="video/*" />
                 <data android:mimeType="vnd.android.cursor.dir/image" />
-                <data android:mimeType="vnd.android.cursor.dir/video" />
             </intent-filter>
         </activity>
 
@@ -115,7 +111,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data android:mimeType="image/*" />
-                <data android:mimeType="video/*" />
             </intent-filter>
         </activity>
 
@@ -152,12 +147,7 @@
             android:exported="false"
             android:theme="@style/TranslucentTheme" />
 
-        <activity
-            android:name=".activities.VideoPlayerActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:exported="false"
-            android:parentActivityName=".activities.MediaActivity"
-            android:theme="@style/TranslucentTheme" />
+        <!-- VideoPlayerActivity removed - video playback disabled -->
 
         <activity
             android:name=".activities.IncludedFoldersActivity"
@@ -194,19 +184,7 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".activities.VideoActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.BROWSABLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data android:mimeType="video/*" />
-            </intent-filter>
-        </activity>
+        <!-- VideoActivity removed - video playback disabled -->
 
         <activity
             android:name="org.fossify.gallery.activities.EditActivity"

@@ -42,7 +42,7 @@ data class Medium(
 
     fun isImage() = type == TYPE_IMAGES
 
-    fun isVideo() = type == TYPE_VIDEOS
+    fun isVideo() = false  // Video playback disabled
 
     fun isRaw() = type == TYPE_RAWS
 

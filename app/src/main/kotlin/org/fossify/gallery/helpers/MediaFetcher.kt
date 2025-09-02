@@ -31,7 +31,9 @@ class MediaFetcher(val context: Context) {
         getProperFileSize: Boolean, favoritePaths: ArrayList<String>, getVideoDurations: Boolean,
         lastModifieds: HashMap<String, Long>, dateTakens: HashMap<String, Long>, android11Files: HashMap<String, ArrayList<Medium>>?
     ): ArrayList<Medium> {
-        val filterMedia = context.config.filterMedia
+        // Force exclude videos from media filter
+        var filterMedia = context.config.filterMedia
+        filterMedia = filterMedia and TYPE_VIDEOS.inv()  // Remove video bit flag
         if (filterMedia == 0) {
             return ArrayList()
         }
@@ -189,11 +191,12 @@ class MediaFetcher(val context: Context) {
             query.append("${Images.Media.DATA} LIKE ? OR ")
         }
 
-        if (filterMedia and TYPE_VIDEOS != 0) {
-            videoExtensions.forEach {
-                query.append("${Images.Media.DATA} LIKE ? OR ")
-            }
-        }
+        // Videos are disabled - skip video extensions
+        // if (filterMedia and TYPE_VIDEOS != 0) {
+        //     videoExtensions.forEach {
+        //         query.append("${Images.Media.DATA} LIKE ? OR ")
+        //     }
+        // }
 
         if (filterMedia and TYPE_GIFS != 0) {
             query.append("${Images.Media.DATA} LIKE ? OR ")
@@ -225,11 +228,12 @@ class MediaFetcher(val context: Context) {
             args.add("%.jpeg")
         }
 
-        if (filterMedia and TYPE_VIDEOS != 0) {
-            videoExtensions.forEach {
-                args.add("%$it")
-            }
-        }
+        // Videos are disabled - skip video extensions
+        // if (filterMedia and TYPE_VIDEOS != 0) {
+        //     videoExtensions.forEach {
+        //         args.add("%$it")
+        //     }
+        // }
 
         if (filterMedia and TYPE_GIFS != 0) {
             args.add("%.gif")
@@ -340,7 +344,8 @@ class MediaFetcher(val context: Context) {
                 }
             }
 
-            if (isVideo && (isPickImage || filterMedia and TYPE_VIDEOS == 0))
+            // Always skip videos - video playback is disabled
+            if (isVideo)
                 continue
 
             if (isImage && (isPickVideo || filterMedia and TYPE_IMAGES == 0))
@@ -477,7 +482,8 @@ class MediaFetcher(val context: Context) {
                     return@queryCursor
                 }
 
-                if (isVideo && (isPickImage || filterMedia and TYPE_VIDEOS == 0))
+                // Always skip videos - video playback is disabled
+                if (isVideo)
                     return@queryCursor
 
                 if (isImage && (isPickVideo || filterMedia and TYPE_IMAGES == 0))
@@ -563,7 +569,8 @@ class MediaFetcher(val context: Context) {
             if (!isImage && !isVideo && !isGif && !isRaw && !isSvg)
                 continue
 
-            if (isVideo && (isPickImage || filterMedia and TYPE_VIDEOS == 0))
+            // Always skip videos - video playback is disabled
+            if (isVideo)
                 continue
 
             if (isImage && (isPickVideo || filterMedia and TYPE_IMAGES == 0))
@@ -904,7 +911,7 @@ class MediaFetcher(val context: Context) {
     private fun getFileTypeString(key: String): String {
         val stringId = when (key.toInt()) {
             TYPE_IMAGES -> R.string.images
-            TYPE_VIDEOS -> R.string.videos
+            TYPE_VIDEOS -> R.string.images  // Videos disabled, fallback to images
             TYPE_GIFS -> R.string.gifs
             TYPE_RAWS -> R.string.raw_images
             TYPE_SVGS -> R.string.svgs
